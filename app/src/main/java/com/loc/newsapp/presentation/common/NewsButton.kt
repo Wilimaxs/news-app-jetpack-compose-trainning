@@ -12,13 +12,14 @@ import com.loc.newsapp.ui.theme.NewsAppTheme
 @Composable
 fun NewsButton(
     text: String,
+    reverse: Boolean = false,
     onClick: () -> Unit = {}
 ) {
     Button(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
+            containerColor = if (reverse) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.primary,
+            contentColor = if (reverse) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onPrimary
         )
     ) {
         Text(
